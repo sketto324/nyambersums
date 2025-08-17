@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>にゃんばーさむず</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <img src="images/title.png" alt="にゃんばーさむず" style="height: 80px;">
+    </header>
+
+    <main>
+        <div class="game-container">
+            <div class="hints-top">
+                <div class="hint" data-hint-col="0">0</div>
+                <div class="hint" data-hint-col="1">0</div>
+                <div class="hint" data-hint-col="2">0</div>
+                <div class="hint" data-hint-col="3">0</div>
+                <div class="hint" data-hint-col="4">0</div>
+            </div>
+            <div class="game-board-container">
+                <div class="hints-left">
+                    <div class="hint" data-hint-row="0">0</div>
+                    <div class="hint" data-hint-row="1">0</div>
+                    <div class="hint" data-hint-row="2">0</div>
+                    <div class="hint" data-hint-row="3">0</div>
+                    <div class="hint" data-hint-row="4">0</div>
+                </div>
+                <div id="game-board"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <button id="check-button">決定</button>
+    </footer>
+
+    <div id="cat-container">
+        <div id="message-bubble"></div>
+        <img src="images/nyamber_idle.png" alt="にゃんばちゃん" id="cat-image">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

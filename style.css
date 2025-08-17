@@ -1,0 +1,233 @@
+/* 基本スタイル */
+body {
+    font-family: 'M PLUS Rounded 1c', sans-serif;
+    background-color: #fff0f5; /* 淡いピンク */
+    color: #333;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    padding-bottom: 150px; /* 猫エリアのスペース確保 */
+}
+
+/* ヘッダー */
+header {
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #ff69b4; /* ホットピンク */
+    text-shadow: 2px 2px 4px #ffffff;
+}
+
+/* ゲームエリア */
+.game-container {
+    display: inline-block;
+}
+
+.hints-top {
+    display: flex;
+    margin-left: 50px;
+}
+
+.hint {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #e83e8c;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.hint.matched {
+    background-color: #a9a9a9;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.game-board-container {
+    display: flex;
+}
+
+.hints-left {
+    display: flex;
+    flex-direction: column;
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(5, 50px);
+    grid-template-rows: repeat(5, 50px);
+    border: 2px solid #ffb6c1;
+}
+
+.cell {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #ffb6c1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8em;
+    cursor: pointer;
+    background-color: #fff;
+    transition: background-color 0.2s;
+    user-select: none;
+}
+
+.cell.selected {
+    background-color: #ffc0cb;
+    color: #fff;
+}
+
+/* フッター */
+footer {
+    margin-top: 20px;
+}
+
+#check-button {
+    padding: 15px 40px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #fff;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+#check-button:hover {
+    background-color: #e83e8c;
+}
+
+#check-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* 猫＆吹き出しエリア */
+#cat-container {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 20px;
+    display: flex;
+    align-items: flex-end;
+    z-index: 100;
+}
+
+#cat-image {
+    width: 120px;
+    height: auto;
+}
+
+#message-bubble {
+    display: none; /* JSで表示を制御 */
+    position: relative;
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px 20px;
+    margin-right: 10px;
+    margin-bottom: 20px;
+    min-width: 200px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #e83e8c;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* 吹き出しのしっぽ */
+#message-bubble::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%; /* 吹き出しの右端から出るように */
+    margin-top: -10px; /* しっぽの縦位置を中央に調整 */
+    border-width: 10px 0 10px 15px; /* 右を向く三角形 */
+    border-style: solid;
+    border-color: transparent transparent transparent #fff;
+}
+
+
+/* レスポンシブ対応 */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+        padding-bottom: 120px;
+    }
+
+    h1 {
+        font-size: 2em;
+    }
+
+    .hint, .cell {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2em;
+    }
+
+    #game-board {
+        grid-template-columns: repeat(5, 40px);
+        grid-template-rows: repeat(5, 40px);
+    }
+
+    .hints-top {
+        margin-left: 40px;
+    }
+
+    #check-button {
+        padding: 12px 30px;
+        font-size: 1.2em;
+    }
+
+    #cat-container {
+        right: 10px;
+        bottom: 10px;
+    }
+    #cat-image {
+        width: 90px;
+    }
+    #message-bubble {
+        font-size: 1.2em;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 400px) {
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .hint, .cell {
+        width: 30px;
+        height: 30px;
+        font-size: 1em;
+    }
+
+    #game-board {
+        grid-template-columns: repeat(5, 30px);
+        grid-template-rows: repeat(5, 30px);
+    }
+
+    .hints-top {
+        margin-left: 30px;
+    }
+
+    #check-button {
+        padding: 10px 25px;
+        font-size: 1em;
+    }
+    #cat-image {
+        width: 75px;
+    }
+    #message-bubble {
+        font-size: 1em;
+        padding: 10px 15px;
+        min-width: 120px;
+    }
+}
