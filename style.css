@@ -156,28 +156,33 @@ footer {
 
 /* レスポンシブ対応 */
 @media (max-width: 600px) {
-    body {
-        padding: 10px;
-        padding-bottom: 120px;
+    :root {
+        /* 画面幅の95%を6分割したものをセルの基本サイズとする */
+        --cell-size: calc(95vw / 6);
     }
 
-    h1 {
-        font-size: 2em;
+    body {
+        padding: 10px;
+        padding-bottom: 120px; /* 猫エリアのスペース確保 */
+    }
+
+    header img {
+        height: 60px !important; /* style属性を上書き */
     }
 
     .hint, .cell {
-        width: 40px;
-        height: 40px;
-        font-size: 1.2em;
+        width: var(--cell-size);
+        height: var(--cell-size);
+        font-size: calc(var(--cell-size) * 0.45); /* フォントサイズも可変に */
     }
 
     #game-board {
-        grid-template-columns: repeat(5, 40px);
-        grid-template-rows: repeat(5, 40px);
+        grid-template-columns: repeat(5, var(--cell-size));
+        grid-template-rows: repeat(5, var(--cell-size));
     }
 
     .hints-top {
-        margin-left: 40px;
+        margin-left: var(--cell-size);
     }
 
     #check-button {
@@ -188,6 +193,8 @@ footer {
     #cat-container {
         right: 10px;
         bottom: 10px;
+        left: auto; /* 中央揃えを解除 */
+        transform: none; /* 中央揃えを解除 */
     }
     #cat-image {
         width: 90px;
@@ -195,39 +202,5 @@ footer {
     #message-bubble {
         font-size: 1.2em;
         min-width: 150px;
-    }
-}
-
-@media (max-width: 400px) {
-    h1 {
-        font-size: 1.5em;
-    }
-
-    .hint, .cell {
-        width: 30px;
-        height: 30px;
-        font-size: 1em;
-    }
-
-    #game-board {
-        grid-template-columns: repeat(5, 30px);
-        grid-template-rows: repeat(5, 30px);
-    }
-
-    .hints-top {
-        margin-left: 30px;
-    }
-
-    #check-button {
-        padding: 10px 25px;
-        font-size: 1em;
-    }
-    #cat-image {
-        width: 75px;
-    }
-    #message-bubble {
-        font-size: 1em;
-        padding: 10px 15px;
-        min-width: 120px;
     }
 }
